@@ -147,7 +147,7 @@ body{
     top: 0%;
     left: 0%;
     height: 3px;
-    background: var(--text-main);
+    background-color: var(--text-main);
     z-index: 2000;
     transition: width 0.1s ease;
 }
