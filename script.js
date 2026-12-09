@@ -1,7 +1,7 @@
 const CONFIG = {
   name: "Rishi Mehta",
   email: "rishiraj2166@gmail.com",
-  githubUsername: "YOUR_GITHUB_USERNAME",
+  githubUsername: "rishiraj2166-spec",
   timeZone: "Asia/Kolkata",
   internshipStart: "2026-11-01",     
   resumePath: "assets/resume.pdf",     
@@ -130,5 +130,76 @@ updateScrollProgress();
     });
 })();
 
-// const themeBtn = document.getElementById(theme-change)
-// const htmlEl = document.documentElement;
+
+(() => {
+    const toggle = document.querySelector(".menu-toggle");
+    const menu = document.querySelector("#nav-links");
+    if (!toggle || !menu) return;
+
+    const setOpen = open => {
+        menu.classList.toggle("open", open);
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    };
+    toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+    menu.addEventListener("click", e => { if (e.target.closest("a")) setOpen(false); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") setOpen(false); });
+    document.addEventListener("click", e => { if (!e.target.closest(".navbar")) setOpen(false); });
+    window.matchMedia("(min-width: 769px)").addEventListener("change", () => setOpen(false));
+})();
+
+
+// ========== HERO TYPING EFFECT ==========
+(() => {
+    const target = document.querySelector("#typed-text");
+    const heading = document.querySelector(".heading_2");
+    if (!target || !heading) return;
+    const phrases = [
+        "learning to build.",
+        "testing ideas early.",
+        "exploring how things work.",
+        "building at scale.",
+        "learning by doing."
+    ];
+    // People who prefer less motion just see the first phrase
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        target.textContent = phrases[0];
+        return;
+    }
+    // Reserve enough height for the longest phrase, so the page never jumps
+    function reserveHeight() {
+        const current = target.textContent;
+        heading.style.minHeight = "";
+        let tallest = 0;
+        phrases.forEach(phrase => {
+            target.textContent = phrase;
+            tallest = Math.max(tallest, heading.offsetHeight);
+        });
+        target.textContent = current;
+        heading.style.minHeight = `${tallest}px`;
+    }
+    reserveHeight();
+    window.addEventListener("resize", reserveHeight);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(reserveHeight);
+    let phraseIndex = 0;
+    let charIndex = phrases[0].length;   // first phrase is already on screen
+    let deleting = false;
+    function tick() {
+        const phrase = phrases[phraseIndex];
+        target.textContent = phrase.slice(0, charIndex);
+        let delay;
+        if (!deleting && charIndex === phrase.length) {
+            deleting = true;
+            delay = 1800;                               // pause on a finished phrase
+        } else if (deleting && charIndex === 0) {
+            deleting = false;
+            phraseIndex = (phraseIndex + 1) % phrases.length;
+            delay = 400;                                // short pause before typing the next one
+        } else {
+            charIndex += deleting ? -1 : 1;
+            delay = deleting ? 40 : 80;                 // deleting is faster than typing
+        }
+        setTimeout(tick, delay);
+    }
+    setTimeout(tick, 1500);                             // let the first phrase show for a moment
+})();
