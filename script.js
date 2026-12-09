@@ -113,7 +113,7 @@ updateScrollProgress();
         themeButton.setAttribute("aria-pressed", String(theme === "dark"));
         themeButton.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
         if (themeIcon) {
-            themeIcon.textContent = theme === "dark" ? "☀️" : "☾";
+            themeIcon.textContent = theme === "dark" ? "☀" : "☾";
         }
         if (savePreference) {
             try {
