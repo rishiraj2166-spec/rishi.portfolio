@@ -10,23 +10,29 @@
     <link rel="stylesheet" href="style.css"/> 
 </head>
 
-<body>
+<body id="top">
     <div class="cursor-dot" aria-hidden="true"></div>
     <div class="cursor-ring" aria-hidden="true"></div>
-    <main id="main">
-        <header class="navbar">
-            <a href="#" class="logo">RM.</a>
-            <nav class="nav-links" aria-label="Primary">
-                <a href="#education">Education</a>
-                <a href="#about">About</a>
-                <a href="#achievements">Achievements</a>                
-                <a href="#contact">Contact</a>
-                <button class="theme-toggle" button="button" aria-label="Switch to dark theme" aria-pressed="false">
-                    <span class="theme-icon" aria-hidden="true">☾</span>
-                </button>
-            </nav>
-        </header>
-       
+    <header class="navbar">
+        <a href="#" class="logo">RM<span class="logo-dot">.</span></a>
+        <nav id="nav-links" class="nav-links" aria-label="Primary">
+            <a href="#experience">Experience</a>
+            <a href="#education">Education</a>
+            <a href="#about">About</a>
+            <a href="#achievements">Achievements</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <div class="nav-actions">
+            <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+                <span class="theme-icon" aria-hidden="true">☾</span>
+            </button>
+            <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+                <span></span><span></span>
+            </button>
+        </div>
+    </header>
+    
+    <main id="main"></main>
         <section class="profile-overview" id="main-content">
             <div class="profile-layout">
                 <div class="profile-image">
@@ -34,7 +40,10 @@
                 </div>
                 <div class="profile-information">
                     <h1 class="heading_1">I'm Rishi,</h1>
-                    <p class="heading_2">A curious mind learning to build.</p>
+                    <p class="heading_2">
+                        <span class="sr-only">A curious mind learning to build.</span>
+                        <span aria-hidden="true">A curious mind <span class="highlight"><span id="typed-text">learning to build.</span></span><span class="typed-cursor"></span></span>
+                    </p>
                     <p class="profile-description">
                         Engineering Intern at Zomato, based in Gurugram. Alongside my Mentorship and Development Programme at Eternal, I am pursuing a BS in Data Science at IIT Madras. I love exploring how technology works under the hood, it is how I learn fast, test ideas early, and build at scale.
                     </p>
@@ -42,20 +51,15 @@
             </div>
         </section>
         <hr class="divider">
-        <section class="Experience">
-            <div class="container">
-                <h2 class="section-title">
-                    Experience
-                </h2>
-                <div class="card">
-                    <p class="experience-description">
-                    Engineering Intern (ZOMATO) <span class="experience-description-1" ></span>
-                    NOV 2026 - PRESENT
-                    </p>
-                <hr class="divider">
-                    <p></p>
-                </div>
-            </div>
+
+       <section class="Experience" id="experience">
+            <h2 class="section-title">Experience</h2>
+            <ul class="entries">
+                <li class="entry">
+                    <span class="entry-title">Engineering Intern, Zomato</span>
+                    <time>Nov 2026 - Present</time>
+                </li>
+            </ul>
         </section>
 
         <section class="Education" id="education">
@@ -64,15 +68,16 @@
                     Education
                 </h2>
                 <div>
-                    <h4 class="education-description">IIT MADRAS BS in Data Science <span>2026 - PRESENT</span>
-                    </h4>
-                <hr class="divider">
-                    <h4 class="education-description">STATE LEVEL AKANKSHA PROGRAMME <span>2024 - 2026</span>
-                    </h4>
-                <hr class="divider">
-                    <h4>
-
-                    </h4>
+                    <ul class="entries">
+                        <li class="entry">
+                            <span class="entry-title">IIT Madras, BS in Data Science</span>
+                            <time>2026 - Present</time>
+                        </li>
+                        <li class="entry">
+                            <span class="entry-title">State Level Akanksha Programme</span>
+                            <time>2024 - 2026</time>
+                        </li>
+                    </ul>
                 </div>
             </div>
         </section>
@@ -110,32 +115,22 @@
 
         <section class="section" id="achievements">
             <div class="container">
-                <h2 class="section-title">
-                    Achievements
-                </h2>
+                <h2 class="section-title">Achievements</h2>
+                <p class="section-description">Merit-based recognition at the state, school and district level.</p>
                 <div class="achievements">
-                    <h4>Top 30 | Jharkhand Akanksha Engineering Cohort (2024-26)</h4>
-                        <ul>
-                            <li><p class="description">
-                                Qualified through a competitive two-stage state-level screening process—clearing the preliminary round to earn a spot in the final merit exam—securing one of 75 Engineering seats statewide out of thousands of Class 10 applicants. Awarded a fully funded two-year residential fellowship by the Government of Jharkhand covering Class 11–12 schooling, accommodation, and intensive national engineering entrance coaching.
-                            </p></li>
-                        </ul> 
-                <hr class="divider">
-                    <h4>Dainik Jagran Genius Award | Class 10 School Topper (2024)</h4>
-                        <ul>
-                            <li><p class="description">
-                            Honored by Dainik Jagran at its annual academic felicitation ceremony for ranking 1st in school in the Class 10 Board Examinations. Awarded a certificate of merit for topping the entire graduating batch.
-                            </p></li>
-                        </ul>
-                <hr class="divider">  
-                    <h4>Rank 1 - District Level Quiz Competition (DIET)</h4>
-                        <ul>
-                            <li><p class="description">
-                            Secured overall 1st place across the entire district while competing in Class 9 directly against both Class 9 and Class 10 finalists. Outperformed top inter-school representatives in an academic quiz organized by the District Institute of Education and Training (DIET).
-                            </p></li>
-                        </ul>
-                <hr class="divider">        
-                </div> 
+                    <article class="achievement">
+                        <h3>Top 30 | Jharkhand State Akanksha Programme, Engineering Group (2024-26)</h3>
+                        <p class="description">Cleared a two-stage state-level selection among thousands of applicants to win one of 75 Engineering seats in the Government of Jharkhand's two-year residential Akanksha programme. Lived and studied in a residential setting through Classes 11 and 12, with structured preparation for competitive exams.</p>
+                    </article>
+                    <article class="achievement">
+                        <h3>Jagran Genius Award 2024 | Class 10 School Topper</h3>
+                        <p class="description">Ranked first in school in the Class 10 board examinations and was honoured by Dainik Jagran with the Jagran Genius Award 2024 for outstanding performance.</p>
+                    </article>
+                    <article class="achievement">
+                        <h3>1st Place | District-Level Quiz Competition, DIET Palamu (2023)</h3>
+                        <p class="description">Won first place at a district-level quiz organised by DIET Palamu as a Class 9 student, competing against participants from Classes 9 and 10 across the district. Honoured with a certificate of merit, a trophy and a medal.</p>
+                    </article>
+                </div>
             </div>
         </section>      
 
@@ -161,32 +156,28 @@
                     <address class="contact-information">
                         <div class="contact-item">
                             <h4>
-                                Mail  <a href="mailto:rishiraj2166@gmail.com">
-                                rishiraj2166@gmail.com </a>
+                                Mail  <a href="mailto:rishiraj2166@gmail.com">rishiraj2166@gmail.com </a>
                             </h4>
                         </div>
         <hr class="divider">                
                         <div class="contact-item">
                             <h4>
-                                LinkedIn <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
-                                LinkedIn
-                            </a>
+                                LinkedIn <a href="https://www.linkedin.com/in/rishi-m-93969b393" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                             </h4>
                         </div>
         <hr class="divider">
                         <div class="contact-item">
                             <h4>
-                                GitHub  <a href="https://github.com/" target="_blank" rel="noopener noreferrer">
-                                Explore My Repositories
-                            </a>
+                                GitHub
+                                <a href="https://github.com/rishiraj2166-spec" target="_blank" rel="noopener noreferrer">Explore My Repositories</a>
                             </h4>
                         </div>
                     </address>
                 </div>
             </div>
         </section>
-
         <hr class="divider">
+    </main>
 
         <footer class="site-footer">
             <div class="container footer-container">
@@ -198,23 +189,8 @@
                         Learning. Building. Exploring.
                     </p>
                 </div>
-                <div class="footer-social-links">
-                    <a href="https://www.linkedin.com/in/rishi-m-93969b393?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer">
-                        LinkedIn
-                    </a>
-                    <a href="https://github.com/rishiraj2166-spec" target="_blank" rel="noopener noreferrer">
-                        GitHub
-                    </a>
-                    <a href="mailto:rishiraj2166@gmail.com">
-                        Email
-                    </a>
-                </div>
-                <div class="footer-bottom">
-                    
-                </div>
             </div>
         </footer>
-    </main>
 <script src="script.js" defer></script>
 
 </body>
