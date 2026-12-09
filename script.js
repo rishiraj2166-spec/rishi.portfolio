@@ -12,52 +12,53 @@ const CONFIG = {
 function initJsFlag() {
   document.documentElement.classList.add("js");
 }
+initJsFlag();
 
-document.addEventListener("DOMContentLoaded",() => {
-    const navbar = document.querySelector(".navbar")
-    const navlinks = document.querySelectorAll(".navlinks a")
-    const sections = document.querySelectorAll("section[id]")
-    const prefersReducedMotion = window.matchMedia(
-        "(prefers-Reduced-Motion: reduce)"
-    ).matches
-})
+// ========== NAVBAR SCROLL STATE ==========
+const navbar = document.querySelector(".navbar");
+function updateNavbar() {
+    if (!navbar) return;
+    navbar.classList.toggle("navbar-scrolled", window.scrollY > 30);
+}
+window.addEventListener("scroll", updateNavbar, { passive: true });
+updateNavbar();
 
 
-// =====| SMOOTH SCROOLING |========
+// ========== SMOOTH SCROLLING ==========
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.querySelectorAll('a[href^="#"]').forEach(link => {
     link.addEventListener("click", function(event) {
         const targetId = this.getAttribute("href");
-        let target;
-
-        if (targetId === "#") {
-            target = document.body;
-        } else {
-            target = document.querySelector(targetId);
-        }
+        const target = targetId === "#" ? document.documentElement : document.querySelector(targetId);
         if (!target) return;
         event.preventDefault();
+        const navbarHeight = navbar ? navbar.getBoundingClientRect().height : 0;
+        const targetPosition = targetId === "#" ? 0 : target.getBoundingClientRect().top + window.scrollY - navbarHeight - 24;
         window.scrollTo({
-            top: targetId === "#" ? 0 : target.offsetTop - 110,
-            behavior: "smooth"
+            top: Math.max(0, targetPosition),
+            behavior: prefersReducedMotion ? "instant" : "smooth"
         });
         history.replaceState(null, "", targetId);
     });
 });
 
 
-// =====| SCROLL PROGRESS BAR ANIMATION |========
+// ========== SCROLL PROGRESS BAR ==========
 const progressBar = document.createElement("div");
 progressBar.className = "scroll-progress";
 document.body.appendChild(progressBar);
-window.addEventListener("scroll", () => {
+function updateScrollProgress() {
     const scrollTop = window.scrollY;
     const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
     const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
-    progressBar.style.width = `${progress}%`;
-});
+    progressBar.style.width = '${progress}%';
+}
+window.addEventListener("scroll", updateScrollProgress, { passive: true });
+window.addEventListener("resize", updateScrollProgress);
+updateScrollProgress();
 
 
-// ========| CUSTOM CURSOR |=============
+// ========== CUSTOM CURSOR ==========
 (() => {
     const cursorDot = document.querySelector(".cursor-dot");
     const cursorRing = document.querySelector(".cursor-ring");
@@ -72,7 +73,7 @@ window.addEventListener("scroll", () => {
 })();
 
 
-// ========| CUSTOM CURSOR HOVER ANIMATION |=============
+// ========== CUSTOM CURSOR HOVER ANIMATION ==========
 (() => {
     const cursorRing = document.querySelector(".cursor-ring");
     if (!cursorRing || !document.body.classList.contains("has-custom-cursor")) return;
@@ -94,7 +95,7 @@ window.addEventListener("scroll", () => {
 })();
 
 
-// ===========. DARK / LIGHT THEME ===================
+// ========== DARK / LIGHT THEME ==========
 (() => {
     const themeButton = document.querySelector(".theme-toggle");
     if (!themeButton) return;
@@ -112,7 +113,7 @@ window.addEventListener("scroll", () => {
         themeButton.setAttribute("aria-pressed", String(theme === "dark"));
         themeButton.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
         if (themeIcon) {
-            themeIcon.textContent = theme === "dark" ? "☀" : "☾";
+            themeIcon.textContent = theme === "dark" ? "☀️" : "☾";
         }
         if (savePreference) {
             try {
