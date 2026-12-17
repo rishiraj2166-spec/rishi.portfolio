@@ -18,7 +18,7 @@ initJsFlag();
 const navbar = document.querySelector(".navbar");
 function updateNavbar() {
     if (!navbar) return;
-    navbar.classList.toggle("navbar-scrolled", window.scrollY > 30);
+    navbar.classList.toggle("navbar-scrolled", window.scrollY > 50);
 }
 window.addEventListener("scroll", updateNavbar, { passive: true });
 updateNavbar();
@@ -65,7 +65,7 @@ updateScrollProgress();
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!cursorDot || !cursorRing || !finePointer || reducedMotion) return;
-    document.body.classList.add("has-custom-cursor");
+    document.body.classList.add('has-custom-cursor');
     window.addEventListener("pointermove", event => {
         document.documentElement.style.setProperty("--cursor-x", `${event.clientX}px`);
         document.documentElement.style.setProperty("--cursor-y", `${event.clientY}px`);
@@ -113,7 +113,7 @@ updateScrollProgress();
         themeButton.setAttribute("aria-pressed", String(theme === "dark"));
         themeButton.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
         if (themeIcon) {
-            themeIcon.textContent = theme === "dark" ? "☀" : "☾";
+            themeIcon.textContent = theme === "dark" ? "☀︎" : "☾";
         }
         if (savePreference) {
             try {
@@ -135,7 +135,6 @@ updateScrollProgress();
     const toggle = document.querySelector(".menu-toggle");
     const menu = document.querySelector("#nav-links");
     if (!toggle || !menu) return;
-
     const setOpen = open => {
         menu.classList.toggle("open", open);
         toggle.setAttribute("aria-expanded", String(open));
@@ -145,7 +144,7 @@ updateScrollProgress();
     menu.addEventListener("click", e => { if (e.target.closest("a")) setOpen(false); });
     document.addEventListener("keydown", e => { if (e.key === "Escape") setOpen(false); });
     document.addEventListener("click", e => { if (!e.target.closest(".navbar")) setOpen(false); });
-    window.matchMedia("(min-width: 769px)").addEventListener("change", () => setOpen(false));
+    window.matchMedia("(min-width: 931px)").addEventListener("change", () => setOpen(false));
 })();
 
 
@@ -157,7 +156,6 @@ updateScrollProgress();
     const phrases = [
         "learning to build.",
         "testing ideas early.",
-        "exploring how things work.",
         "building at scale.",
         "learning by doing."
     ];
@@ -203,3 +201,15 @@ updateScrollProgress();
     }
     setTimeout(tick, 1500);                             // let the first phrase show for a moment
 })();
+
+
+
+  document.querySelectorAll('.project-card').forEach((card) => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--spotlight-x', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--spotlight-y', `${e.clientY - rect.top}px`);
+    });
+  });
+
+
