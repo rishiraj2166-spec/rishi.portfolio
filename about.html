@@ -3,329 +3,124 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Rishi Mehta, Engineering Intern at Zomato and BS Data Science student at IIT Madras."
-    />
-    <title>About | Rishi Mehta</title>
+      <title>About | Rishi Mehta</title>
+  <meta name="description" content="About Rishi Mehta: his story, education, interests and achievements." />
+  <meta property="og:title" content="About | Rishi Mehta" />
+  <meta property="og:description" content="About Rishi Mehta: his story, education, interests and achievements." />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#0F6B68" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F6B68'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='serif'%3ER%3C/text%3E%3C/svg%3E" />
     <script>
-      document.documentElement.classList.add("js");
+      // Set the theme before the page appears, so dark mode doesn't flash white
       let theme = null;
-      try {
-        theme = localStorage.getItem("portfolio-theme");
-      } catch (e) {}
+      try { theme = localStorage.getItem("portfolio-theme"); } catch (e) {}
       if (theme !== "light" && theme !== "dark") {
-        theme = matchMedia("(prefers-color-scheme: dark)").matches
-          ? "dark"
-          : "light";
+        theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       }
       document.documentElement.dataset.theme = theme;
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="./style.css" />
   </head>
 
-  <body
-    id="top"
-    class="min-h-screen overflow-x-hidden bg-page-bg font-sans text-text-main antialiased transition-colors duration-300 selection:bg-accent selection:text-surface before:pointer-events-none before:fixed before:inset-0 before:-z-10 before:[background:radial-gradient(700px_circle_at_85%_5%,var(--glow),transparent_65%),radial-gradient(600px_circle_at_0%_55%,var(--glow),transparent_65%)]"
-  >
-    <div
-      class="cursor-dot pointer-events-none fixed top-0 left-0 z-3000 hidden h-2 w-2 transform-[translate3d(var(--cursor-x,-100px),var(--cursor-y,-100px),0)_translate(-50%,-50%)] rounded-full bg-accent in-[body.has-custom-cursor]:block"
-      aria-hidden="true"
-    ></div>
-    <div
-      class="cursor-ring pointer-events-none fixed top-0 left-0 z-3000 hidden h-9 w-9 transform-[translate3d(var(--cursor-x,-100px),var(--cursor-y,-100px),0)_translate(-50%,-50%)] rounded-full border border-text-main/50 transition-[width,height,background-color] duration-250 in-[body.has-custom-cursor]:block [&.is-hovering]:h-13 [&.is-hovering]:w-13 [&.is-hovering]:bg-accent-soft"
-      aria-hidden="true"
-    ></div>
-    <header
-      class="navbar fixed top-4 left-1/2 z-1000 flex h-15 w-[calc(100%-2rem)] max-w-5xl -translate-x-1/2 items-center justify-between rounded-full border border-border-color bg-nav-background px-5 backdrop-blur-md transition-shadow"
-    >
-      <a href="index.html" class="font-serif text-2xl"
-        >RM<span class="text-accent">.</span></a
-      >
-      <nav
-        id="nav-links"
-        class="nav-links flex items-center gap-6 text-sm font-medium"
-        aria-label="Primary"
-      >
-        <a
-          class="rounded-lg text-text-muted transition-colors hover:text-text-main"
-          href="index.html#experience"
-          >Experience</a
-        >
-        <a
-          class="rounded-lg text-text-muted transition-colors hover:text-text-main"
-          href="index.html#projects"
-          >Projects</a
-        >
-        <a
-          class="rounded-lg text-text-main"
-          href="about.html"
-          aria-current="page"
-          >About</a
-        >
-        <a
-          class="rounded-lg text-text-muted transition-colors hover:text-text-main"
-          href="#contact"
-          >Contact</a
-        >
+
+  <body id="top">
+    <a href="#main" class="skip-link">Skip to content</a>
+    <div class="cursor-dot pointer-events-none fixed top-0 left-0 z-3000 h-2 w-2 transform-[translate3d(var(--cursor-x,-100px),var(--cursor-y,-100px),0)_translate(-50%,-50%)] rounded-[50%] bg-accent in-[body.has-custom-cursor]:block" aria-hidden="true"></div>
+    <div class="cursor-ring pointer-events-none fixed top-0 left-0 z-3000 h-9 w-9 transform-[translate3d(var(--cursor-x,-100px),var(--cursor-y,-100px),0)_translate(-50%,-50%)] rounded-[50%] border border-solid border-text-main transition-[width,height,background-color,border-color] duration-250 ease-in-out in-[body.has-custom-cursor]:block [&.is-hovering]:h-13.75 [&.is-hovering]:w-13.75 [&.is-hovering]:border-text-main [&.is-hovering]:bg-accent-soft" aria-hidden="true"></div>
+    <header class="navbar">
+      <a href="index.html" class="logo" aria-label="Rishi Mehta, home">RM<span class="dot">.</span></a>
+      <nav id="nav-links" class="nav-links" aria-label="Primary">
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a href="#contact">Contact</a>
       </nav>
-      <div class="flex items-center gap-1">
-        <button
-          class="theme-toggle grid h-10 w-10 cursor-pointer place-items-center rounded-full border border-border-color transition-colors hover:border-accent"
-          type="button"
-          aria-label="Switch to dark theme"
-          aria-pressed="false"
-        >
+      <div class="flex items-center gap-2">
+        <button class="theme-toggle icon-btn" type="button" aria-label="Switch to dark theme" aria-pressed="false">
           <span class="theme-icon" aria-hidden="true">☾</span>
         </button>
-        <button
-          class="menu-toggle grid h-10 w-10 cursor-pointer place-items-center text-3xl md:hidden"
-          type="button"
-          aria-label="Open menu"
-          aria-expanded="false"
-          aria-controls="nav-links"
-        >
+        <button class="menu-toggle icon-btn text-2xl md:hidden" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
           <span aria-hidden="true">≡</span>
         </button>
       </div>
     </header>
 
-    <main id="main" class="mx-auto max-w-5xl px-6">
-      <section id="main-content" class="pt-36 pb-16 md:pt-44 md:pb-20">
-        <h1 class="font-serif text-6xl leading-none tracking-tight sm:text-8xl">
-          About me<span class="text-accent">.</span>
-        </h1>
-        <p class="heading_2 mt-4 font-serif text-3xl leading-tight sm:text-5xl">
+    <main id="main" tabindex="-1" class="page outline-none">
+      <section class="hero">
+        <h1 class="h1">A little about me<span class="dot">.</span></h1>
+        <p class="tagline">
           <span class="sr-only">A curious mind learning to build.</span>
-          <span aria-hidden="true"
-            >A curious mind
-            <span class="text-accent italic"
-              ><span id="typed-text">learning to build.</span></span
-            ><span
-              class="ml-1 inline-block h-[0.8em] w-0.5 animate-blink bg-accent align-[-0.05em] motion-reduce:animate-none"
-            ></span
-          ></span>
+          <span aria-hidden="true">A curious mind <span class="text-accent italic"><span id="typed-text">learning to build.</span></span><span class="caret"></span></span>
         </p>
       </section>
 
-      <section
-        id="about"
-        class="grid gap-6 border-t border-border-color py-16 md:grid-cols-[210px_1fr] md:py-20"
-      >
-        <h2 class="font-serif text-3xl">
-          About Me<span class="text-accent">.</span>
-        </h2>
-        <div class="max-w-2xl space-y-5 leading-relaxed text-text-muted">
-          <p class="text-xl leading-relaxed text-text-main">
-            I am an aspiring computer scientist interested in understanding how
-            technology can solve meaningful real-world problems.
-          </p>
-          <p>
-            My interests lie across software engineering, data science,
-            artificial intelligence, machine learning and product development. I
-            enjoy learning by building, experimenting with new technologies and
-            understanding the systems behind the products we use.
-          </p>
-          <p>
-            Alongside my academic journey at IIT Madras, I am part of the
-            Eternal Learning Hub, where I get the opportunity to explore
-            different business and technology functions through a rotational
-            learning programme.
-          </p>
-          <p>
-            My long-term goal is to become a technically strong professional who
-            can combine engineering, analytical thinking and product
-            understanding to build impactful solutions.
-          </p>
+      <section class="section">
+        <h2 class="h2">My story<span class="dot">.</span></h2>
+        <div class="prose body">
+          <p class="text-text-main">I come from Jharkhand, and I'm now based in Gurugram, working as an engineering intern at Zomato while pursuing a BS in Data Science and Applications from IIT Madras.</p>
+          <p>I've always been curious about how things work: the technology behind a product, the reason a system is designed a certain way, or a subject I know nothing about yet. Reading gives me a starting point, but building something, breaking it and debugging it is where I really learn.</p>
+          <p>I'm still building my foundations. Over the next few years I want to become a strong software engineer, go deeper into AI and data science, and combine that technical depth with product thinking to solve difficult problems.</p>
         </div>
       </section>
 
-      <section
-        id="currently"
-        class="grid gap-6 border-t border-border-color py-16 md:grid-cols-[210px_1fr] md:py-20"
-      >
-        <h2 class="font-serif text-3xl">
-          Currently<span class="text-accent">.</span>
-        </h2>
-
-        <div class="space-y-8">
-          <article>
-            <p class="mb-2 text-xs font-medium uppercase tracking-widest text-accent-text">
-              Work
-            </p>
-
-            <h3 class="text-xl font-medium">
-              Engineering Intern @ Zomato
-            </h3>
-
-            <p class="mt-3 max-w-2xl leading-relaxed text-text-muted">
-              Part of the Eternal ecosystem, exploring technology,
-              engineering and the way products are built and scaled.
-              Through the Mentorship and Development Programme, I get
-              exposure to different functions of the organisation,
-              developing a broader understanding of how technology and
-              business come together.
-            </p>
+      <section id="education" class="section">
+        <h2 class="h2">Education<span class="dot">.</span></h2>
+        <div class="stack">
+          <article class="card">
+            <p class="label">2026 - Present</p>
+            <h3 class="h3">IIT Madras</h3>
+            <p class="body mt-2">BS in Data Science and Applications.</p>
           </article>
-
-          <article>
-            <p class="mb-2 text-xs font-medium uppercase tracking-widest text-accent-text">
-              Education
-            </p>
-
-            <h3 class="text-xl font-medium">
-              BS in Data Science and Applications @ IIT Madras
-            </h3>
-
-            <p class="mt-3 max-w-2xl leading-relaxed text-text-muted">
-              Building a foundation in mathematics, statistics,
-              programming and data science, while exploring computer
-              science, machine learning and artificial intelligence.
-            </p>
+          <article class="card">
+            <p class="label">2024 - 2026</p>
+            <h3 class="h3">State Level Aakanksha Programme</h3>
+            <p class="body mt-2">Engineering Batch | Government of Jharkhand</p>
           </article>
         </div>
       </section>
 
-
-
-      <section
-        id="education"
-        class="grid gap-6 border-t border-border-color py-16 md:grid-cols-[210px_1fr] md:py-20"
-      >
-        <h2 class="font-serif text-3xl">
-          Education<span class="text-accent">.</span>
-        </h2>
-        <ul class="space-y-7">
-            <li
-            class="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline"
-            >
-                <div>
-                <h3 class="text-lg font-medium">IIT Madras</h3>
-                <p class="text-text-muted">BS in Data Science</p>
-                </div>
-                <span class="text-sm text-text-muted">2026 - Present</span>
-            </li>
-            <li
-                class="flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline"
-            >
-                <div>
-                <h3 class="text-lg font-medium">State Level Akanksha Programme</h3>
-                <p class="text-text-muted">Engineering Batch | Government of Jharkhand</p>
-                </div>
-                <span class="text-sm text-text-muted">2024 - 2026</span>
-            </li>
-        </ul>
-      </section>
-
-      <section
-        id="achievements"
-        class="grid gap-6 border-t border-border-color py-16 md:grid-cols-[210px_1fr] md:py-20"
-      >
-        <h2 class="font-serif text-3xl">
-          Achievements<span class="text-accent">.</span>
-        </h2>
-        <div class="space-y-3">
-          <p class="text-text-muted">
-            Merit-based recognition at the state, school and district level.
-          </p>
-          <article
-            class="rounded-2xl border border-border-color bg-surface/50 p-5 transition-colors hover:border-accent/40 hover:bg-surface"
-          >
-            <p class="mb-1 text-xs font-medium text-accent-text">2024 - 26</p>
-            <h3 class="text-lg font-medium">
-              Top 30 | Jharkhand State Akanksha Programme, Engineering Group
-            </h3>
-            <p class="mt-2 text-sm leading-relaxed text-text-muted">
-              Cleared a two-stage state-level selection among thousands of
-              applicants to win one of 75 Engineering seats in the Government of
-              Jharkhand's two-year residential Akanksha programme.
-            </p>
+      <section id="achievements" class="section">
+        <h2 class="h2">Achievements<span class="dot">.</span></h2>
+        <div class="stack">
+          <article class="card">
+            <p class="label">2024 - 26</p>
+            <h3 class="h3">Top 30, Jharkhand State Aakanksha Programme</h3>
+            <p class="body mt-2">Cleared a two-stage state-level selection among thousands of applicants to win one of 75 Engineering seats in the two-year residential programme.</p>
           </article>
-          <article
-            class="rounded-2xl border border-border-color bg-surface/50 p-5 transition-colors hover:border-accent/40 hover:bg-surface"
-          >
-            <p class="mb-1 text-xs font-medium text-accent-text">2024</p>
-            <h3 class="text-lg font-medium">
-              Jagran Genius Award | Class 10 School Topper
-            </h3>
-            <p class="mt-2 text-sm leading-relaxed text-text-muted">
-              Ranked first in school in the Class 10 board examinations and was
-              honoured by Dainik Jagran with the Jagran Genius Award 2024 for
-              outstanding performance.
-            </p>
+          <article class="card">
+            <p class="label">2024</p>
+            <h3 class="h3">Jagran Genius Award</h3>
+            <p class="body mt-2">Ranked first in school in the Class 10 board examinations and was honoured by Dainik Jagran for outstanding performance.</p>
           </article>
-          <article
-            class="rounded-2xl border border-border-color bg-surface/50 p-5 transition-colors hover:border-accent/40 hover:bg-surface"
-          >
-            <p class="mb-1 text-xs font-medium text-accent-text">2023</p>
-            <h3 class="text-lg font-medium">
-              1st Place | District-Level Quiz Competition, DIET Palamu
-            </h3>
-            <p class="mt-2 text-sm leading-relaxed text-text-muted">
-              Won first place at a district-level quiz organised by DIET Palamu
-              as a Class 9 student, competing against participants from Classes
-              9 and 10 across the district.
-            </p>
+          <article class="card">
+            <p class="label">2023</p>
+            <h3 class="h3">1st Place, District-Level Quiz Competition</h3>
+            <p class="body mt-2">Won first place at a quiz organised by DIET Palamu as a Class 9 student, competing against students from Classes 9 and 10.</p>
           </article>
         </div>
       </section>
 
-      <section
-        id="contact"
-        class="mb-16 rounded-3xl border border-border-color bg-surface px-6 py-16 text-center sm:px-12 sm:py-20"
-      >
-        <h2 class="font-serif text-5xl sm:text-6xl">
-          Let's <span class="text-accent italic">Connect.</span>
-        </h2>
-        <p class="mx-auto mt-5 max-w-lg leading-relaxed text-text-muted">
-          Have something interesting in mind? Whether it is technology, software
-          engineering, data science, research, product development or simply
-          exchanging ideas, feel free to reach out.
-        </p>
-        <address
-          class="mt-9 flex flex-wrap justify-center gap-3 text-sm font-medium not-italic"
-        >
-          <a
-            href="mailto:rishiraj2166@gmail.com"
-            class="rounded-full bg-text-main px-6 py-3 text-page-bg transition-transform hover:-translate-y-0.5"
-            >Email me</a
-          >
-          <a
-            href="https://www.linkedin.com/in/rishi-m-93969b393"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="rounded-full border border-border-color px-6 py-3 transition-colors hover:border-accent"
-            >LinkedIn ↗</a
-          >
-          <a
-            href="https://github.com/rishiraj2166-spec"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="rounded-full border border-border-color px-6 py-3 transition-colors hover:border-accent"
-            >GitHub ↗</a
-          >
-        </address>
+      <section id="contact" class="section">
+        <h2 class="h2">Contact<span class="dot">.</span></h2>
+        <div>
+          <p class="body max-w-xl">Have something interesting in mind? Whether it's technology, data, products or simply exchanging ideas, feel free to reach out.</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="mailto:rishiraj2166@gmail.com" class="btn btn-primary">Email me</a>
+            <a href="https://www.linkedin.com/in/rishi-m-93969b393" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn ↗</a>
+            <a href="https://github.com/rishiraj2166-spec" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub ↗</a>
+          </div>
+        </div>
       </section>
+
+      <footer class="footer">
+        <p>© 2026 Rishi Mehta</p>
+        <p>Learning. Building. Exploring.</p>
+      </footer>
     </main>
 
-    <footer class="border-t border-border-color">
-      <div
-        class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-6 py-8 text-sm text-text-muted"
-      >
-        <a
-          href="#top"
-          class="font-serif text-2xl text-text-main transition-opacity hover:opacity-60"
-          >Rishi Mehta</a
-        >
-        <p>Learning. Building. Exploring.</p>
-      </div>
-    </footer>
-    <script src="script.js" defer></script>
+    <script src="./script.js" defer></script>
   </body>
 </html>
