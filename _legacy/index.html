@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rishi Mehta | Engineering and Data Science</title>
+    <meta name="description" content="Rishi Mehta, Engineering Intern at Zomato and BS Data Science student at IIT Madras."/>
+    <meta property="og:title" content="Rishi Mehta | Engineering and Data Science"/>
+    <meta property="og:description" content="Rishi Mehta, Engineering Intern at Zomato and BS Data Science student at IIT Madras."/>
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#0F6B68" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F6B68'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='serif'%3ER%3C/text%3E%3C/svg%3E"/>
+    <script>
+      let theme = null;
+      try {
+        theme = localStorage.getItem("portfolio-theme");
+      } catch (e) {}
+      if (theme !== "light" && theme !== "dark") {
+        theme = matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light";
+      }
+      document.documentElement.dataset.theme = theme;
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+
+
+  <body id="top">
+    <a href="#main" class="skip-link">Skip to content</a>
+    <div class="cursor-dot pointer-events-none fixed top-0 left-0 z-3000 h-2 w-2 transform-[translate3d(var(--cursor-x,-100px),var(--cursor-y,-100px),0)_translate(-50%,-50%)] rounded-[50%] bg-accent in-[body.has-custom-cursor]:block" aria-hidden="true"></div>
+    <div class="cursor-ring pointer-events-none fixed top-0 left-0 z-3000 h-9 w-9 transform-[translate3d(var(--cursor-x,-100px),var(--cursor-y,-100px),0)_translate(-50%,-50%)] rounded-[50%] border border-solid border-text-main transition-[width,height,background-color,border-color] duration-250 ease-in-out in-[body.has-custom-cursor]:block [&.is-hovering]:h-13.75 [&.is-hovering]:w-13.75 [&.is-hovering]:border-text-main [&.is-hovering]:bg-accent-soft" aria-hidden="true"></div>
+    <header class="navbar">
+      <a href="index.html" class="logo" aria-label="Rishi Mehta, home">RM<span class="dot">.</span></a>
+      <nav id="nav-links" class="nav-links" aria-label="Primary">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="about.html">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button class="theme-toggle icon-btn" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true">☾</span>
+        </button>
+        <button class="menu-toggle icon-btn text-2xl md:hidden" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <span aria-hidden="true">≡</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1" class="page outline-none">
+      <section class="hero">
+        <div class="relative mb-8 grid h-20 w-20 place-items-center overflow-hidden rounded-full border border-border-color bg-tag-bg font-serif text-2xl text-accent-text">
+          <span aria-hidden="true">RM</span>
+          <img class="absolute inset-0 h-full w-full object-cover" src="your-photo.png" alt="Rishi Mehta" onerror="this.remove()" />
+        </div>
+        <h1 class="h1">I'm Rishi<span class="dot">.</span></h1>
+        <p class="tagline">
+          <span class="sr-only">A curious mind learning to build.</span>
+          <span aria-hidden="true">A curious mind <span class="text-accent italic"><span id="typed-text">learning to build.</span></span><span class="caret"></span></span>
+        </p>
+        <p class="body mt-6 max-w-xl">
+          Engineering Intern at Zomato and a BS Data Science student at IIT Madras. I like getting beneath the surface of how things work, then building something with what I learn.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#projects" class="btn btn-primary">View my work</a>
+          <a href="about.html" class="btn btn-secondary">More about me</a>
+        </div>
+      </section>
+
+      <section id="experience" class="section">
+        <h2 class="h2">Experience<span class="dot">.</span></h2>
+        <div class="stack">
+          <article class="card">
+            <p class="label">Nov 2026 - Present</p>
+            <h3 class="h3">Engineering Intern, Zomato</h3>
+            <p class="body mt-2">Part of Eternal's four-year Mentorship and Development Programme, which starts with exposure to Operations, Technology, Analytics and Product before a deeper specialisation.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="projects" class="section">
+        <h2 class="h2">Projects<span class="dot">.</span></h2>
+        <div class="stack">
+          <article class="card">
+            <p class="label">2026 · In progress</p>
+            <h3 class="h3">Portfolio Website</h3>
+            <p class="body mt-2">An interactive, mobile-responsive portfolio website built with HTML, Tailwind CSS and JavaScript.</p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="tag">HTML</span>
+              <span class="tag">Tailwind CSS</span>
+              <span class="tag">JavaScript</span>
+            </div>
+            <a href="https://github.com/rishiraj2166-spec" target="_blank" rel="noopener noreferrer" class="relative mt-5 inline-block text-sm font-medium hover:text-accent-text">View on GitHub ↗</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" class="section">
+        <h2 class="h2">Contact<span class="dot">.</span></h2>
+        <div>
+          <p class="body max-w-xl">Have something interesting in mind? Whether it's technology, data, products or simply exchanging ideas, feel free to reach out.</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="mailto:rishiraj2166@gmail.com" class="btn btn-primary">Email me</a>
+            <a href="https://www.linkedin.com/in/rishi-m-93969b393" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn ↗</a>
+            <a href="https://github.com/rishiraj2166-spec" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>© 2026 Rishi Mehta</p>
+        <p>Learning. Building. Exploring.</p>
+      </footer>
+    </main>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>

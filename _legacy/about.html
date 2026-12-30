@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>About | Rishi Mehta</title>
+  <meta name="description" content="About Rishi Mehta: his story, education, interests and achievements." />
+  <meta property="og:title" content="About | Rishi Mehta" />
+  <meta property="og:description" content="About Rishi Mehta: his story, education, interests and achievements." />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#0F6B68" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F6B68'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='serif'%3ER%3C/text%3E%3C/svg%3E" />
+    <script>
+      // Set the theme before the page appears, so dark mode doesn't flash white
+      let theme = null;
+      try { theme = localStorage.getItem("portfolio-theme"); } catch (e) {}
+      if (theme !== "light" && theme !== "dark") {
+        theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.dataset.theme = theme;
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+
+
+  <body id="top">
+    <a href="#main" class="skip-link">Skip to content</a>
+    <div class="cursor-dot pointer-events-none fixed top-0 left-0 z-3000 h-2 w-2 transform-[translate3d(var(--cursor-x,-100px),var(--cursor-y,-100px),0)_translate(-50%,-50%)] rounded-[50%] bg-accent in-[body.has-custom-cursor]:block" aria-hidden="true"></div>
+    <div class="cursor-ring pointer-events-none fixed top-0 left-0 z-3000 h-9 w-9 transform-[translate3d(var(--cursor-x,-100px),var(--cursor-y,-100px),0)_translate(-50%,-50%)] rounded-[50%] border border-solid border-text-main transition-[width,height,background-color,border-color] duration-250 ease-in-out in-[body.has-custom-cursor]:block [&.is-hovering]:h-13.75 [&.is-hovering]:w-13.75 [&.is-hovering]:border-text-main [&.is-hovering]:bg-accent-soft" aria-hidden="true"></div>
+    <header class="navbar">
+      <a href="index.html" class="logo" aria-label="Rishi Mehta, home">RM<span class="dot">.</span></a>
+      <nav id="nav-links" class="nav-links" aria-label="Primary">
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="about.html" aria-current="page">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button class="theme-toggle icon-btn" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+          <span class="theme-icon" aria-hidden="true">☾</span>
+        </button>
+        <button class="menu-toggle icon-btn text-2xl md:hidden" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <span aria-hidden="true">≡</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1" class="page outline-none">
+      <section class="hero">
+        <h1 class="h1">A little about me<span class="dot">.</span></h1>
+        <p class="tagline">
+          <span class="sr-only">A curious mind learning to build.</span>
+          <span aria-hidden="true">A curious mind <span class="text-accent italic"><span id="typed-text">learning to build.</span></span><span class="caret"></span></span>
+        </p>
+      </section>
+
+      <section class="section">
+        <h2 class="h2">My story<span class="dot">.</span></h2>
+        <div class="prose body">
+          <p class="text-text-main">I come from Jharkhand, and I'm now based in Gurugram, working as an engineering intern at Zomato while pursuing a BS in Data Science and Applications from IIT Madras.</p>
+          <p>I've always been curious about how things work: the technology behind a product, the reason a system is designed a certain way, or a subject I know nothing about yet. Reading gives me a starting point, but building something, breaking it and debugging it is where I really learn.</p>
+          <p>I'm still building my foundations. Over the next few years I want to become a strong software engineer, go deeper into AI and data science, and combine that technical depth with product thinking to solve difficult problems.</p>
+        </div>
+      </section>
+
+      <section id="education" class="section">
+        <h2 class="h2">Education<span class="dot">.</span></h2>
+        <div class="stack">
+          <article class="card">
+            <p class="label">2026 - Present</p>
+            <h3 class="h3">IIT Madras</h3>
+            <p class="body mt-2">BS in Data Science and Applications.</p>
+          </article>
+          <article class="card">
+            <p class="label">2024 - 2026</p>
+            <h3 class="h3">State Level Aakanksha Programme</h3>
+            <p class="body mt-2">Engineering Batch | Government of Jharkhand</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="achievements" class="section">
+        <h2 class="h2">Achievements<span class="dot">.</span></h2>
+        <div class="stack">
+          <article class="card">
+            <p class="label">2024 - 26</p>
+            <h3 class="h3">Top 30, Jharkhand State Aakanksha Programme</h3>
+            <p class="body mt-2">Cleared a two-stage state-level selection among thousands of applicants to win one of 75 Engineering seats in the two-year residential programme.</p>
+          </article>
+          <article class="card">
+            <p class="label">2024</p>
+            <h3 class="h3">Jagran Genius Award</h3>
+            <p class="body mt-2">Ranked first in school in the Class 10 board examinations and was honoured by Dainik Jagran for outstanding performance.</p>
+          </article>
+          <article class="card">
+            <p class="label">2023</p>
+            <h3 class="h3">1st Place, District-Level Quiz Competition</h3>
+            <p class="body mt-2">Won first place at a quiz organised by DIET Palamu as a Class 9 student, competing against students from Classes 9 and 10.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" class="section">
+        <h2 class="h2">Contact<span class="dot">.</span></h2>
+        <div>
+          <p class="body max-w-xl">Have something interesting in mind? Whether it's technology, data, products or simply exchanging ideas, feel free to reach out.</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="mailto:rishiraj2166@gmail.com" class="btn btn-primary">Email me</a>
+            <a href="https://www.linkedin.com/in/rishi-m-93969b393" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn ↗</a>
+            <a href="https://github.com/rishiraj2166-spec" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>© 2026 Rishi Mehta</p>
+        <p>Learning. Building. Exploring.</p>
+      </footer>
+    </main>
+
+    <script src="./script.js" defer></script>
+  </body>
+</html>
